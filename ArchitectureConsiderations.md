@@ -25,9 +25,16 @@ Put another way:
 ## Considerations for Your External Authenticator ##
 As mentioned and shown in the diagram above, the password checker program (Authenticator) you specify in your config file is then run **completely external** to Apache **as a separate process**. It is important to remember that mod_authnz_external handles **authentication and authorization checks when accessing a page** and has ***no effect on the resulting page itself***.
 This has a few potentially unexpected side-effects:
-1. You **cannot set cookies** inside of an authenticator script (as you might be accustomed to with PHP, Java, etc. when running your web content).
+1. You **cannot create or set cookies** inside of an authenticator script (as you might be accustomed to with PHP, Java, etc. when running your web content).
 
     1. Any **existing cookies _sent by the browser_** can be _**read**_. _Creating_ cookies here is meaningless, since these are _external_ and have nothing to do with Apache at all.
+
+1. You **cannot _create_ or _set_ environment variables** inside of an authenticator script (as you might when running your web content).
+
+1. You **can only _read_ certain environment variables** inside of an authenticator script, not the full list.
+
+    1. Only [the following list of environment variables](https://github.com/phokz/mod-auth-external/blob/master/mod_authnz_external/mod_authnz_external.c#L92) are passed to the external authenticator process.
+    1. _Please note:_ If you want to pass something in an environment variable from Apache to the external process, you should set the `CONTEXT` environment variable.
 
 1. You **cannot create Sessions** in authenticators based on PHP or similar scripts.
 
