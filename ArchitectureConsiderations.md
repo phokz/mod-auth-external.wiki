@@ -3,5 +3,8 @@
 ![high-level overview diagram of mod_authnz_external](../raw/master/documentation/mod_authnz_external%20overview.png)
 
 As mentioned before, and shown in the diagram above, the password checker program you specify in your config file is then run **completely external** to Apache **as a separate process**. It is important to remember that mod_authnz_external handles **authentication and authorization checks when accessing a page** and has ***no effect on the resulting page itself***.
-This has a few potentially unexpected side affects:
-* You cannot set cookies inside of a password checker script (as you might be accustomed to with PHP, Java, etc. when running your web content). 
+This has a few potentially unexpected side effects:
+1. You **cannot set cookies** inside of a password checker script (as you might be accustomed to with PHP, Java, etc. when running your web content).
+  Any existing cookies sent by the browser can be read. Creating cookies here is meaningless, since these are external and have nothing to do with Apache at all
+1. You **cannot create Sessions** in PHP or similar scripts. Trying to do so may not throw an error, depending on your PHP/script configuration, but the user will never see the new session because the new cookie is not sent to the user (see point 1 above).
+    1. _Please note:_ while you can read the value of an existing PHPSESSID cookie from an external script, the actual $_SESSION data will not be available from the external script unless PHP's global session.save_path variable and Apache's mod_php (or the php_fcgi setup for the current vhost) session.save_path variable point to the same location. This would depend on your server setup/environment. Other script hosts would have similar considerations.
