@@ -1,5 +1,5 @@
 ## Introduction ##
-**Mod_authnz_external is a flexible tool for building custom basic authentication systems for the [Apache HTTP Server](http://httpd.apache.org)**. "Basic Authentication" is a type of authentication built into the HTTP protocol, in which the browser automatically pops up a login box when the user requests a protected resource, and the login ids and passwords entered are checked by Apache. Mod_auth*_external allows the password checking normally done inside Apache to be done by an **separate external program running _outside_ of Apache**.
+**Mod_authnz_external is a flexible tool for building custom basic authentication systems for the [Apache HTTP Server](http://httpd.apache.org)**. "Basic Authentication" is a type of authentication built into the HTTP protocol, in which the browser automatically pops up a login box when the user requests a protected resource, and the login ids and passwords entered are checked by Apache. Mod_auth*_external allows the password checking normally done inside Apache to be done by an **separate external program running _outside_ of Apache**. This design leads to a number of important side-effects, listed in the [Considerations section](#considerations-for-your-external-authenticator) below.
 
 ## Architecture Overview ##
 ![high-level overview diagram of mod_authnz_external](../raw/master/documentation/mod_authnz_external%20overview.png)
@@ -10,7 +10,7 @@ A browser request (e.g. `GET /home.html HTTP/1.1` or `POST /myPHPContent.php HTT
 1. **Check Authorization** -> **mod_authnz_external** -> **Your Authenticator** (e.g.) `DefineExternalAuth checkerscript pipe myPHPAuthChecker.php`
 
     1. This is where mod_authnz_external and your authenticator (PHP, Bash script, etc.) does its work
-    1. In the above example, the `myPHPAuthChecker.php` PHP script runs as a separate PHP process and returns ***only*** an ok/fail code, nothing else is passed back to Apache from any authenticator
+    1. In the above example, the `myPHPAuthChecker.php` PHP script runs as a separate PHP process and returns ***only*** an ok/fail code, nothing else is passed back to Apache from any authenticator. See the [Considerations section](#considerations-for-your-external-authenticator) below for important side-effects to be aware of.
 
 1. **Actually Build the Page** -> requested file (e.g.) `myPHPContent.php` -> Apache's registered handler for PHP files (e.g. mod_php)
 
@@ -18,13 +18,13 @@ A browser request (e.g. `GET /home.html HTTP/1.1` or `POST /myPHPContent.php HTT
     1. This is where cookies (including session cookies such as `PHPSESSID`) are **_created_**
 
 Put another way:
-1. This mod_authnz_external module deals solely with Authentication/Authorization, and is not involved at all in actually constructing the requested page: in other words, **this module returns a pass/fail code to apache, and does not output headers or body content**.
+1. This mod_authnz_external module deals solely with Authentication/Authorization, and is not involved at all in actually constructing the requested page: in other words, **this module returns a pass/fail code to apache, and does not output headers or body content**. See the [Considerations section](#considerations-for-your-external-authenticator) below.
 
 1. The authenticator (such as a PHP script) you are running via this module is _external_, meaning it is running in a separate process and is not in the current apache process at all. This means, for example, that PHP execution (via this module) is based solely on factors such as the global php.ini file, and is not at all affected by mod_php directives in apache's config files.
 
 ## Considerations for Your External Authenticator ##
 As mentioned and shown in the diagram above, the password checker program (Authenticator) you specify in your config file is then run **completely external** to Apache **as a separate process**. It is important to remember that mod_authnz_external handles **authentication and authorization checks when accessing a page** and has ***no effect on the resulting page itself***.
-This has a few potentially unexpected side effects:
+This has a few potentially unexpected side-effects:
 1. You **cannot set cookies** inside of an authenticator script (as you might be accustomed to with PHP, Java, etc. when running your web content).
 
     1. Any **existing cookies _sent by the browser_** can be _**read**_. _Creating_ cookies here is meaningless, since these are _external_ and have nothing to do with Apache at all.
