@@ -46,3 +46,12 @@ This has a few potentially unexpected side-effects:
 1. Your authenticator will **run in the Apache user context**.
     1. For example, if you have an Apache service named `apache2` set up to run as the system user `myapacheuser`, then the authenticator will also run as `myapacheuser`.
     1. This means that anything your authenticator accesses needs to be available to the Apache user context for your authenticator to work properly. (e.g. if you are reading a config file, that file needs to be readable by the `myapacheuser` user.)
+
+## Security Considerations ##
+mod_authnz_external can be used to quickly construct secure, reliable authentication systems.  It can also be mis-used to quickly open gaping holes in your security.  Read the documentation, and use with extreme caution.
+
+Use of this module requires development of an external authentication program or a hardcoded internal function.  These are typically very simple programs, but there are more ways to screw up your security by doing them badly than we could possibly list. See the file [AUTHENTICATORS](https://github.com/phokz/mod-auth-external/blob/master/mod_authnz_external/AUTHENTICATORS) for more information on implementing authenticators.
+
+Older versions of mod_auth_external would by default pass logins and passwords into the authentication module using environment variables. This is insecure on some versions of Unix where the contents of environment variables are visible on a 'ps -e' command. In more recent versions, the default is to use a pipe to pass sensitive data. This is secure on all versions of Unix, and is recommended in all installations.
+
+People using mod_auth*_external with pwauth to authenticate from system password databases should be aware of the [innate security risks](http://code.google.com/p/pwauth/wiki/Risks) involved in doing this.
