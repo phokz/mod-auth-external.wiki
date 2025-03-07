@@ -4,7 +4,8 @@
 </li><li><a href='HistoryNotes'>Historical License and Version Notes</a>
 </li><li><a href='AuthNZ'>A Brief Explanation of the Apache Authn/z Architecture</a>
 </li><li><a href='Links'>Links to Related Software</a>
-</li><li><a href='FutureFeatures'>Ideas for Future Improvements to Mod_authnz_external</a></li></ul>
+</li><li><a href='FutureFeatures'>Ideas for Future Improvements to Mod_authnz_external</a></li>
+<li><a href='ArchitectureConsiderations'>Important Considerations for Authenticator Design</a></li></ul>
 
 #### Setup Instructions
 <ul><li><a href='Installation'>How to Install the Module into Apache</a>
