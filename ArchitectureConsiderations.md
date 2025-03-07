@@ -33,7 +33,7 @@ This has a few potentially unexpected side-effects:
 
 1. You **can only _read_ certain environment variables** inside of an authenticator script, not the full list.
 
-    1. Only [the following list of environment variables](https://github.com/phokz/mod-auth-external/blob/master/mod_authnz_external/mod_authnz_external.c#L92) are passed to the external authenticator process.
+    1. Only [the following list of environment variables](../blob/master/mod_authnz_external/mod_authnz_external.c#L92) are passed to the external authenticator process.
     1. _Please note:_ If you want to pass something in an environment variable from Apache to the external process, you should set the `CONTEXT` environment variable.
 
 1. You **cannot create Sessions** in authenticators based on PHP or similar scripts.
@@ -50,7 +50,7 @@ This has a few potentially unexpected side-effects:
 ## Security Considerations ##
 mod_authnz_external can be used to quickly construct secure, reliable authentication systems.  It can also be mis-used to quickly open gaping holes in your security.  Read the documentation, and use with extreme caution.
 
-Use of this module requires development of an external authentication program or a hardcoded internal function.  These are typically very simple programs, but there are more ways to screw up your security by doing them badly than we could possibly list. See the file [AUTHENTICATORS](https://github.com/phokz/mod-auth-external/blob/master/mod_authnz_external/AUTHENTICATORS) for more information on implementing authenticators.
+Use of this module requires development of an external authentication program or a hardcoded internal function.  These are typically very simple programs, but there are more ways to screw up your security by doing them badly than we could possibly list. See the file [AUTHENTICATORS](../blob/master/mod_authnz_external/AUTHENTICATORS) or the [How to Write an External Authenticator or Group Checker](AuthHowTo) wiki document for more information on implementing authenticators.
 
 Older versions of mod_auth_external would by default pass logins and passwords into the authentication module using environment variables. This is insecure on some versions of Unix where the contents of environment variables are visible on a 'ps -e' command. In more recent versions, the default is to use a pipe to pass sensitive data. This is secure on all versions of Unix, and is recommended in all installations.
 
