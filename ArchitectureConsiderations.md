@@ -20,7 +20,7 @@ A browser request (e.g. `GET /home.html HTTP/1.1` or `POST /myPHPContent.php HTT
 Put another way:
 1. This mod_authnz_external module deals solely with Authentication/Authorization, and is not involved at all in actually constructing the requested page: in other words, **this module returns a pass/fail code to apache, and does not output headers or body content**. See the [Considerations section](#considerations-for-your-external-authenticator) below.
 
-1. The authenticator (such as a PHP script) you are running via this module is _external_, meaning it is running in a separate process and is not in the current apache process at all. This means, for example, that PHP execution (via this module) is based solely on factors such as the global php.ini file, and is not at all affected by mod_php directives in apache's config files.
+1. The authenticator (such as a PHP script) you are running via this module is _external_, meaning it is running in a separate process and is not in the current apache process at all. See the [Considerations section](#considerations-for-your-external-authenticator) below.
 
 ## Considerations for Your External Authenticator ##
 As mentioned and shown in the diagram above, the password checker program (Authenticator) you specify in your config file is then run **completely external** to Apache **as a separate process**. It is important to remember that mod_authnz_external handles **authentication and authorization checks when accessing a page** and has ***no effect on the resulting page itself***.
