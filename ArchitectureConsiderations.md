@@ -33,7 +33,7 @@ This has a few potentially unexpected side-effects:
 
 1. You **can _only read certain_ environment variables** inside of an authenticator script, **not the full list**.
 
-    1. Only [the following list of environment variables](../blob/master/mod_authnz_external/mod_authnz_external.c#L92) are passed to the external authenticator process.
+    1. Only [the following list of environment variables](../blob/master/mod_authnz_external/mod_authnz_external.c#L48) are passed to the external authenticator process.
     1. _Please note:_ If you want to pass something in an environment variable from Apache to the external process, you should set the `CONTEXT` environment variable.
 
 1. You **cannot create sessions** in your authenticators based on PHP or similar scripts.
