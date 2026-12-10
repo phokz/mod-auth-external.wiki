@@ -106,3 +106,18 @@ Checking against external Radius server(s).<br>
 <b>Author:</b> Andrew Richards<br>
 </dd>
 </dl>
+
+Authenticators specifically written for it (this is not a complete list)
+
+<dl>
+<dt><code>svn-auth</code></dt>
+<dd>
+This is a module to use <a href="https://svnbook.red-bean.com/">SVN</a> properties for Authorization (AuthZ) purposes, instead of the default access file. By choosing to do it this way, you can have versioned fine-grained access control managed by the creator of the file, just like you would with a real filesystem!<br>
+<br>
+The <a href="https://github.com/carrvo/svn-auth/blob/master/svn-auth.MIndie-Client.example.conf">example</a> provided is for <a href="https://github.com/carrvo/mindie-client">MIndie-Client</a> but any AuthN is acceptable. I recommend discovering and exploring <a href="https://indieweb.org/IndieAuth">IndieAuth</a> because it will allow you to share files and directories with friends and families without needing them to register accounts on your system (or account sharing either).<br>
+<br>
+<b>Available From:</b> <a href='https://github.com/carrvo/svn-auth'>https://github.com/carrvo/svn-auth</a>
+
+<b>Author and Maintainer</b>: <a href='https://github.com/carrvo'>Matthew Turner / carrvo</a>
+</dd>
+</dl>
